@@ -7,8 +7,96 @@
     <link rel="icon" href="./favicon.svg">
   <script type="module" crossorigin src="./index-DfX-Udbc.js"></script>
   <link rel="stylesheet" crossorigin href="./index-6bnBfINg.css">
+<style id="campus-travel-journal">
+/* A paper map sheet, with the existing mood filters as stops along its margin. */
+:root {
+  --paper: #fffefa;
+  --sheet: #fffefa;
+  --ink: #36372f;
+  --green: #484c40;
+  --olive: #666a5c;
+  --line: #d2d0c3;
+  --orange: #816c31;
+  --journal-line: #929386;
+  --journal-yellow: #f4df91;
+  --serif: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+body { background: var(--paper); }
+#root .site-header { background: var(--paper); border-color: var(--line); }
+#root .brand b, #root .page-heading h1, #root .today-copy h2 { color: var(--ink); font-weight: 560; }
+#root .brand small, #root .en, #root .eyebrow { font-weight: 400; color: #67685e; }
+#root .header-inner { min-height: 64px; }
+#root .desk-nav button.active, #root .mobile-nav button.active {
+  color: var(--ink); background: linear-gradient(177deg, transparent 59%, #f6e7a9 60% 88%, transparent 89%);
+}
+#root .account-btn, #root .secondary, #root .map-control, #root .campus-home,
+#root .map-buttons, #root .searchbox, #root .layer-menu, #root .search-results {
+  color: var(--ink); background: var(--sheet); border: 1px solid var(--journal-line);
+  border-radius: 9px 13px 10px 7px / 10px 7px 12px 8px;
+  box-shadow: 1px 2px 0 #393b3020;
+}
+#root .shell { padding-top: clamp(16px, 2vw, 30px); }
+#root .page-heading { margin-bottom: 18px; }
+#root .page-heading h1 { font-size: clamp(28px, 3.1vw, 44px); letter-spacing: .015em; }
+#root .eyebrow > span { height: 1px; background: var(--journal-line); }
+#root .compass-mark { background: #edf3f1; color: #526b67; }
+#root .map-frame { background: var(--paper); border: 1px solid #686b60; border-radius: 14px 9px 17px 10px; box-shadow: 2px 3px 0 #deded2; }
+#root .atlas-grid > .map-frame > .map-surface { order: 0; min-height: clamp(350px, 51vh, 590px); }
+#root .atlas-grid > .map-frame > .map-caption { order: 1; background: #f7f7ef; }
+#root .atlas-grid > .map-frame > .filterbar { order: 2; }
+#root .filterbar { padding: 6px 12px; background: var(--paper); border: 0; border-block-start: 1px solid var(--line); }
+#root .filter-scroll { flex: 1; gap: 0; min-width: 0; overflow-x: auto; }
+#root .filter-scroll .chip {
+  position: relative; flex: 1 0 43px; display: flex; flex-direction: column; gap: 3px;
+  align-items: center; justify-content: flex-end; padding: 3px 4px 8px;
+  min-height: 53px; border: 0; border-radius: 0; color: #55574e;
+  background: linear-gradient(179deg, transparent 85%, #bbbcb0 86% 87%, transparent 88%);
+  font-size: 12px; font-weight: 450;
+}
+#root .chip::after { content: ''; position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: #777a69; }
+#root .chip.active::after { background: #47493d; box-shadow: 0 0 0 4px var(--journal-yellow); }
+#root .chip.active { color: #25261f; font-weight: 700; }
+#root .chip:hover { background-color: #f7f5e9; }
+#root .chip .mood-icon { width: 18px; height: 18px; }
+#root .today-card, #root .legend, #root .paper-box, #root .dialog {
+  border: 1px solid var(--journal-line); border-radius: 12px 17px 9px 14px;
+  background: var(--sheet); box-shadow: 2px 3px 0 #deded26e;
+}
+#root .today-card { background: #f8f6eb; }
+#root .today-card::after { border: 0; }
+#root .today-copy p { color: #505449; }
+#root .tape { background: #f4df917a; transform: rotate(-4deg); }
+#root .primary, #root .tabs button.active, #root .mood-grid button.active {
+  color: #353428; background: var(--journal-yellow); border: 1px solid #737367;
+  border-radius: 9px 6px 11px 7px; box-shadow: 1px 2px 0 #73736738;
+}
+#root .primary:hover { background: #f0d974; }
+#root .legend-grid button[aria-pressed="true"] { background: #f8eab9; }
+#root .guide-card, #root .post-card {
+  background: var(--sheet); border: 1px solid #b7b7a9; border-radius: 5px 9px 6px 4px;
+  box-shadow: 1px 3px 0 #e2e2d8;
+}
+#root .guide-card { padding: 6px; }
+#root .guide-card .card-art { border-radius: 2px; }
+#root .section-title h2, #root .card-content h3, #root .dialog-head h2 { font-weight: 540; }
+#root .dialog-head { background: #fcfbf4; border-bottom: 1px solid var(--line); }
+#root .field :is(input, textarea, select), #root .page-search {
+  background: var(--sheet); border-color: #a5a597; border-radius: 6px 9px 7px 5px;
+}
+#root .atlas-mood-pin__face { border-radius: 50% 48% 52% 49%; box-shadow: 0 0 0 1px #7e806c, inset 0 0 0 24px #ffffff24; }
+#root button:focus-visible { outline: 2px dashed #625f47; outline-offset: 2px; }
+@media (max-width: 600px) {
+  #root .header-inner { min-height: 55px; }
+  #root .atlas-grid > .map-frame > .map-surface { min-height: clamp(290px, 45svh, 430px); }
+  #root .filterbar { padding: 4px 5px; gap: 0; }
+  #root .filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #root .filter-scroll .chip { flex-basis: 39px; }
+  #root .mobile-nav button { background: #f5f4eb; }
+}
+</style>
 </head>
 <body>
     <div id="root"></div>
 </body>
 </html>
+
